@@ -1,0 +1,107 @@
+{
+  "test_get_answer_panel": [
+    {
+      "test_name": "获取答题面板_默认参数",
+      "description": "使用默认参数获取答题面板数据",
+      "request_data": {
+        "keyword": "",
+        "all_questions": true,
+        "sort_by": "answerCount",
+        "sort_type": "desc",
+        "page": 1,
+        "page_size": 100,
+        "assign_id": 280,
+        "task_id": 227,
+        "title_key": ""
+      },
+      "expected_result": {
+        "status_code": 200,
+        "response_contains": ["data", "code"],
+        "response_not_contains": ["error"],
+        "assertions": [
+          {
+            "field": "code",
+            "operator": "==",
+            "expected": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_name": "获取答题面板_带关键词搜索",
+      "description": "使用关键词搜索获取答题面板数据",
+      "request_data": {
+        "keyword": "数学",
+        "all_questions": true,
+        "sort_by": "answerCount",
+        "sort_type": "desc",
+        "page": 1,
+        "page_size": 50,
+        "assign_id": 280,
+        "task_id": 227,
+        "title_key": ""
+      },
+      "expected_result": {
+        "status_code": 200,
+        "response_contains": ["data", "code"],
+        "response_not_contains": ["error"],
+        "assertions": [
+          {
+            "field": "code",
+            "operator": "==",
+            
+            "expected": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_name": "获取答题面板_分页测试",
+      "description": "测试分页功能",
+      "request_data": {
+        "keyword": "",
+        "all_questions": true,
+        "sort_by": "answerCount",
+        "sort_type": "asc",
+        "page": 2,
+        "page_size": 20,
+        "assign_id": 280,
+        "task_id": 227,
+        "title_key": ""
+      },
+      "expected_result": {
+        "status_code": 200,
+        "response_contains": ["data", "code"],
+        "response_not_contains": ["error"],
+        "assertions": [
+          {
+            "field": "code",
+            "operator": "==",
+            "expected": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_name": "获取答题面板_无效任务ID",
+      "description": "使用无效的任务ID测试错误处理",
+      "request_data": {
+        "keyword": "",
+        "all_questions": true,
+        "sort_by": "answerCount",
+        "sort_type": "desc",
+        "page": 1,
+        "page_size": 100,
+        "assign_id": 280,
+        "task_id": 99999,
+        "title_key": ""
+      },
+      "expected_result": {
+        "status_code": [200, 400, 403, 404],
+        "response_contains": ["code"],
+        "response_not_contains": [],
+        "assertions": []
+      }
+    }
+  ]
+}

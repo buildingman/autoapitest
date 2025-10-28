@@ -1,0 +1,46 @@
+# Python 缓存文件
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# 虚拟环境
+venv/
+env/
+ENV/
+.venv
+
+# pytest 缓存
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+
+# IDE 设置
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# 日志文件
+*.log
+
+# 测试报告
+test_report.html
+test_results.xml
+report/
+
+# 数据库文件
+*.db
+*.sqlite3
+
+# 环境变量文件
+.env
+.env.local
